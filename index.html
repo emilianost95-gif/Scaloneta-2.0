@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud Oficial de Permiso Conyugal™ — Argentina vs Suiza</title>
+<meta name="description" content="Plataforma líder mundial en gestión de permisos futbolísticos conyugales. Riesgo garantizado: 0%.">
+<style>
+/* ==========================================================================
+   SOLICITUD OFICIAL DE PERMISO CONYUGAL™
+   Landing page paródica — Apple aesthetics × memes argentinos
+   Paleta: celeste AFA #75AADB · blanco · navy #0E2A47 · dorado #F2C230
+   ========================================================================== */
+
+:root{
+  --celeste:#75AADB;
+  --celeste-claro:#A8CBEA;
+  --celeste-suave:#E8F2FB;
+  --blanco:#FFFFFF;
+  --navy:#0E2A47;
+  --navy-suave:#3D5A78;
+  --dorado:#F2C230;
+  --dorado-oscuro:#D9A400;
+  --verde-ok:#2FA46A;
+  --vidrio:rgba(255,255,255,.55);
+  --vidrio-borde:rgba(255,255,255,.75);
+  --sombra:0 20px 60px rgba(14,42,71,.18);
+  --radio:28px;
+  --fuente:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--fuente);
+  color:var(--navy);
+  background:#F4F9FE; /* base clara: las franjas celestes/blancas las pinta .bandera-fondo */
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--dorado);color:var(--navy)}
+
+/* ---------- Fondo animado: bandera argentina + sol + pelotas ---------- */
+.fondo{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+
+/* Bandera argentina gigante de fondo (tres franjas suaves detrás de todo) */
+.bandera-fondo{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(117,170,219,.5) 0%,rgba(117,170,219,.5) 33.3%,
+    rgba(255,255,255,.75) 33.3%,rgba(255,255,255,.75) 66.6%,
+    rgba(117,170,219,.5) 66.6%,rgba(117,170,219,.5) 100%);
+}
+
+/* Sol de Mayo animado, centrado en la franja blanca */
+.sol-de-mayo{
+  position:absolute;top:50%;left:50%;
+  width:min(46vmin,420px);height:min(46vmin,420px);
+  transform:translate(-50%,-50%);
+  opacity:.3;
+  animation:girarSol 90s linear infinite;
+}
+@keyframes girarSol{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sol-de-mayo .brillo{animation:latirSol 5s ease-in-out infinite}
+@keyframes latirSol{0%,100%{opacity:.85}50%{opacity:1}}
+.franja{
+  position:absolute;left:-10%;width:120%;height:22vh;
+  background:linear-gradient(90deg,transparent,rgba(117,170,219,.16),transparent);
+  transform:rotate(-4deg);
+  animation:deriva 18s ease-in-out infinite alternate;
+}
+.franja:nth-child(1){top:8%}
+.franja:nth-child(2){top:45%;animation-delay:-6s}
+.franja:nth-child(3){top:78%;animation-delay:-12s}
+@keyframes deriva{from{transform:rotate(-4deg) translateX(-3%)}to{transform:rotate(-4deg) translateX(3%)}}
+
+/* ---------- Banderas argentinas flameando (mástiles a los costados) ---------- */
+.mastil{
+  position:fixed;bottom:0;z-index:1;pointer-events:none;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.mastil.izq{left:2vw}
+.mastil.der{right:2vw;transform:scaleX(-1)}
+.mastil .palo{
+  width:7px;height:38vh;border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#C9CFD6,#8E979F);
+  box-shadow:2px 0 6px rgba(14,42,71,.2);
+}
+.mastil .punta{
+  width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFE9A8,var(--dorado));
+  margin-left:-4.5px;margin-bottom:-2px;
+  box-shadow:0 2px 8px rgba(242,194,48,.6);
+}
+.bandera-arg{
+  position:absolute;top:14px;left:7px;
+  width:clamp(90px,11vw,150px);height:auto;
+  transform-origin:left center;
+  animation:flamear 3.4s ease-in-out infinite;
+  filter:drop-shadow(4px 6px 10px rgba(14,42,71,.25));
+}
+.mastil.der .bandera-arg{animation-delay:-1.7s}
+@keyframes flamear{
+  0%,100%{transform:rotate(0deg) skewY(0deg)}
+  25%{transform:rotate(-1.6deg) skewY(2.4deg)}
+  50%{transform:rotate(.6deg) skewY(-1.8deg)}
+  75%{transform:rotate(-1deg) skewY(1.4deg)}
+}
+/* Onda interna de la tela (las franjas se deforman levemente) */
+.bandera-arg .tela{animation:ondaTela 3.4s ease-in-out infinite}
+@keyframes ondaTela{
+  0%,100%{transform:skewY(0deg)}
+  50%{transform:skewY(-1.2deg)}
+}
+
+/* ---------- Guirnalda de banderines celeste y blanco ---------- */
+.banderines{
+  position:fixed;top:0;left:0;right:0;z-index:59;pointer-events:none;
+  height:0;
+}
+.banderines svg{
+  display:block;width:100%;height:56px;margin-top:64px;
+  filter:drop-shadow(0 4px 8px rgba(14,42,71,.12));
+  animation:mecerGuirnalda 6s ease-in-out infinite;
+  transform-origin:top center;
+}
+@keyframes mecerGuirnalda{
+  0%,100%{transform:rotate(.4deg)}
+  50%{transform:rotate(-.4deg)}
+}
+
+.flotante{
+  position:absolute;font-size:2rem;opacity:.14;
+  animation:flotar 14s ease-in-out infinite;
+}
+@keyframes flotar{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-48px) rotate(24deg)}
+}
+
+/* ---------- Header vidrio ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1.4rem;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.7);
+}
+.marca{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em}
+.escudo{
+  width:42px;height:46px;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 4px 8px rgba(14,42,71,.25));
+  transition:transform .2s;
+}
+.escudo:hover{transform:scale(1.08)}
+.escudo.rebotando{animation:rebote .8s cubic-bezier(.28,.84,.42,1) infinite}
+@keyframes rebote{
+  0%,100%{transform:translateY(0) scaleY(1)}
+  30%{transform:translateY(-26px) scaleY(1.05)}
+  50%{transform:translateY(0) scaleY(.9)}
+  65%{transform:translateY(-12px)}
+  80%{transform:translateY(0) scaleY(.95)}
+}
+.marca small{display:block;font-size:.62rem;font-weight:500;color:var(--navy-suave);letter-spacing:.12em;text-transform:uppercase}
+
+.btn-sonido{
+  border:1px solid rgba(14,42,71,.15);background:rgba(255,255,255,.6);
+  border-radius:999px;padding:.45rem .9rem;font-family:inherit;font-size:.8rem;
+  font-weight:600;color:var(--navy);cursor:pointer;transition:all .2s;
+}
+.btn-sonido:hover{background:var(--blanco);transform:translateY(-1px)}
+
+/* ---------- Layout general ---------- */
+main{max-width:1080px;margin:0 auto;padding:0 1.4rem}
+section{padding:6rem 0 3rem;position:relative}
+
+.etiqueta{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--navy-suave);
+  background:rgba(255,255,255,.6);border:1px solid var(--vidrio-borde);
+  padding:.4rem 1rem;border-radius:999px;margin-bottom:1.2rem;
+  backdrop-filter:blur(8px);
+}
+
+h2{
+  font-size:clamp(1.9rem,4.5vw,3rem);
+  letter-spacing:-.03em;font-weight:800;line-height:1.08;
+  margin-bottom:.8rem;
+}
+.sub-seccion{color:var(--navy-suave);font-size:1.05rem;max-width:56ch;margin-bottom:2.4rem;line-height:1.6}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding-top:5.5rem;
+}
+.hero .etiqueta{animation:aparecer .8s .1s both}
+.hero h1{
+  font-size:clamp(2.4rem,7vw,5.2rem);
+  letter-spacing:-.045em;font-weight:800;line-height:1.02;
+  background:linear-gradient(135deg,var(--navy) 30%,#2E6DA8 70%,var(--celeste));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:aparecer .8s .25s both;
+  max-width:16ch;
+}
+.hero .destinataria{
+  margin-top:1.6rem;font-size:clamp(1rem,2.4vw,1.3rem);font-weight:600;
+  color:var(--navy);animation:aparecer .8s .4s both;max-width:48ch;
+}
+.hero .peticion{
+  margin-top:1rem;color:var(--navy-suave);font-size:clamp(.95rem,2vw,1.1rem);
+  line-height:1.7;max-width:58ch;animation:aparecer .8s .55s both;
+}
+.hero .peticion b{color:var(--navy)}
+@keyframes aparecer{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+.vs{
+  display:flex;align-items:center;gap:1.2rem;margin-top:2rem;
+  font-size:2.6rem;animation:aparecer .8s .65s both;
+}
+.vs .banderas{filter:drop-shadow(0 6px 14px rgba(14,42,71,.2))}
+.vs span{font-size:1rem;font-weight:800;letter-spacing:.2em;color:var(--navy-suave)}
+
+.btn-hero{
+  margin-top:2.6rem;
+  font-family:inherit;font-size:clamp(1.05rem,2.5vw,1.35rem);font-weight:700;
+  color:var(--blanco);
+  background:linear-gradient(135deg,#1B72C0,#2E8FE0);
+  border:none;border-radius:999px;
+  padding:1.1rem 2.8rem;cursor:pointer;
+  box-shadow:0 14px 40px rgba(27,114,192,.4),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  animation:aparecer .8s .8s both;
+}
+.btn-hero:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 22px 55px rgba(27,114,192,.5)}
+.btn-hero:active{transform:translateY(0) scale(.98)}
+
+.pista-scroll{margin-top:3rem;font-size:.8rem;color:var(--navy-suave);animation:aparecer 1s 1.2s both}
+.pista-scroll .flecha{display:block;font-size:1.3rem;animation:flotarFlecha 1.8s ease-in-out infinite}
+@keyframes flotarFlecha{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ---------- Tarjetas de vidrio ---------- */
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.tarjeta{
+  background:var(--vidrio);
+  border:1px solid var(--vidrio-borde);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-radius:var(--radio);
+  padding:1.8rem 1.6rem;
+  box-shadow:var(--sombra);
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s;
+  opacity:0;transform:translateY(30px);
+}
+.tarjeta.visible{opacity:1;transform:translateY(0);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+.tarjeta:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 28px 70px rgba(14,42,71,.24)}
+.tarjeta .icono{font-size:2.4rem;display:block;margin-bottom:.9rem}
+.tarjeta h3{font-size:1.1rem;letter-spacing:-.01em;margin-bottom:.4rem}
+.tarjeta p{color:var(--navy-suave);font-size:.92rem;line-height:1.55}
+
+/* ---------- Contrato ---------- */
+.contrato{
+  background:linear-gradient(180deg,#FFFDF6,#FFF9E8);
+  border:1px solid #EADFB8;
+  border-radius:var(--radio);
+  box-shadow:var(--sombra);
+  padding:clamp(1.6rem,4vw,3rem);
+  position:relative;overflow:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.contrato::before{
+  content:"CONFIDENCIAL·MUY OFICIAL";
+  position:absolute;top:42%;left:50%;
+  transform:translate(-50%,-50%) rotate(-24deg);
+  font-size:clamp(2rem,7vw,4rem);font-weight:800;letter-spacing:.2em;
+  color:rgba(217,164,0,.08);white-space:nowrap;pointer-events:none;
+}
+.contrato .membrete{
+  text-align:center;border-bottom:3px double #C9B675;padding-bottom:1.2rem;margin-bottom:1.6rem;
+}
+.contrato .membrete .org{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#9A8747}
+.contrato h3{font-size:clamp(1.3rem,3vw,1.8rem);margin:.5rem 0 .2rem;letter-spacing:-.01em}
+.contrato .expediente{font-size:.75rem;color:#9A8747;font-style:italic}
+.clausula{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:.85rem 0;border-bottom:1px dashed #E2D5A8;
+  font-size:.98rem;line-height:1.6;
+}
+.clausula:last-of-type{border-bottom:none}
+.clausula .num{
+  flex-shrink:0;width:2.2rem;height:2.2rem;border-radius:50%;
+  background:var(--navy);color:var(--dorado);
+  display:grid;place-items:center;font-weight:700;font-size:.8rem;
+  font-family:var(--fuente);
+}
+.firma-zona{
+  margin-top:2rem;padding-top:1.6rem;border-top:3px double #C9B675;
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;
+}
+.check-acepto{
+  display:flex;align-items:center;gap:.8rem;cursor:pointer;
+  font-family:var(--fuente);font-weight:600;font-size:1rem;user-select:none;
+}
+.check-acepto input{
+  appearance:none;width:1.7rem;height:1.7rem;border:2px solid var(--navy);
+  border-radius:8px;cursor:pointer;position:relative;transition:all .2s;flex-shrink:0;
+  background:var(--blanco);
+}
+.check-acepto input:checked{background:var(--verde-ok);border-color:var(--verde-ok)}
+.check-acepto input:checked::after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-weight:900;animation:pop .3s cubic-bezier(.34,1.8,.64,1);
+}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.sello-notarial{
+  font-family:var(--fuente);font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  color:#B03A2E;border:2px solid #B03A2E;border-radius:50%;
+  width:96px;height:96px;display:grid;place-items:center;text-align:center;
+  transform:rotate(-12deg);padding:.5rem;opacity:.85;
+}
+
+/* ---------- Calculadora de riesgo ---------- */
+.panel{
+  background:var(--vidrio);border:1px solid var(--vidrio-borde);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:var(--radio);box-shadow:var(--sombra);
+  padding:clamp(1.6rem,4vw,2.6rem);text-align:center;
+}
+.medidor{position:relative;width:min(300px,80vw);margin:1.4rem auto}
+.medidor svg{width:100%;height:auto;display:block}
+.medidor .valor{
+  position:absolute;bottom:6%;left:50%;transform:translateX(-50%);
+  font-size:clamp(2.2rem,7vw,3.2rem);font-weight:800;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+.medidor .estado{
+  position:absolute;bottom:-6%;left:50%;transform:translateX(-50%);
+  font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-suave);
+  white-space:nowrap;
+}
+.btn-secundario{
+  font-family:inherit;font-size:1rem;font-weight:700;
+  color:var(--navy);background:var(--blanco);
+  border:2px solid var(--navy);border-radius:999px;
+  padding:.85rem 2rem;cursor:pointer;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+}
+.btn-secundario:hover{background:var(--navy);color:var(--dorado);transform:translateY(-3px)}
+.btn-secundario:disabled{opacity:.5;cursor:wait;transform:none}
+.veredicto{
+  margin-top:1.4rem;font-size:1.05rem;font-weight:600;min-height:3.2em;
+  opacity:0;transition:opacity .5s;line-height:1.6;
+}
+.veredicto.visible{opacity:1}
+.veredicto .grande{color:var(--verde-ok);font-size:1.4rem;font-weight:800;display:block}
+
+/* ---------- Test psicológico ---------- */
+.pregunta{text-align:left;margin-bottom:2rem}
+.pregunta h4{font-size:1.15rem;margin-bottom:1rem;letter-spacing:-.01em}
+.opciones{display:grid;gap:.6rem}
+.opcion{
+  display:flex;align-items:center;gap:.8rem;
+  background:rgba(255,255,255,.65);border:1.5px solid rgba(14,42,71,.1);
+  border-radius:16px;padding:.85rem 1.1rem;cursor:pointer;
+  font-weight:600;font-size:.95rem;transition:all .2s;user-select:none;
+}
+.opcion:hover{border-color:var(--celeste);transform:translateX(4px)}
+.opcion input{accent-color:#1B72C0;width:1.15rem;height:1.15rem;cursor:pointer}
+.opcion.elegida{background:var(--celeste-suave);border-color:#1B72C0;box-shadow:0 6px 20px rgba(27,114,192,.18)}
+
+.slider-zona{background:rgba(255,255,255,.65);border-radius:20px;padding:1.4rem 1.4rem 1.1rem;border:1.5px solid rgba(14,42,71,.1)}
+input[type=range]{
+  width:100%;appearance:none;height:12px;border-radius:999px;cursor:grab;
+  background:linear-gradient(90deg,var(--celeste-claro),#1B72C0);
+  outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:34px;height:34px;border-radius:50%;
+  background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text y="24" font-size="22">⚽</text></svg>') center/70% no-repeat;
+  border:2px solid #1B72C0;box-shadow:0 4px 12px rgba(14,42,71,.3);
+  transition:transform .15s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{
+  width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #1B72C0;
+  box-shadow:0 4px 12px rgba(14,42,71,.3);
+}
+.slider-lectura{
+  margin-top:.9rem;display:flex;justify-content:space-between;align-items:center;
+  font-size:.9rem;color:var(--navy-suave);gap:1rem;
+}
+.slider-lectura b{font-size:1.5rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.diagnostico{font-weight:700;color:#1B72C0;text-align:right;min-width:0;transition:opacity .2s}
+
+.resultado-test{
+  margin-top:1.6rem;padding:1.1rem 1.3rem;border-radius:18px;
+  background:linear-gradient(135deg,#E6F7EE,#F0FBF4);border:1.5px solid #BEE7CF;
+  font-weight:600;color:#1C6B45;display:none;line-height:1.55;
+}
+.resultado-test.visible{display:block;animation:aparecer .5s both}
+
+/* ---------- Simulador IA ---------- */
+.ia-panel{
+  background:linear-gradient(150deg,#0E2A47,#173E63 60%,#1B4B7A);
+  color:#EAF3FC;border-radius:var(--radio);box-shadow:var(--sombra);
+  padding:clamp(1.8rem,4vw,3rem);text-align:center;position:relative;overflow:hidden;
+}
+.ia-panel::before{
+  content:"";position:absolute;inset:-40%;
+  background:radial-gradient(circle at 30% 20%,rgba(117,170,219,.28),transparent 45%),
+             radial-gradient(circle at 75% 80%,rgba(242,194,48,.16),transparent 45%);
+  animation:girarNebulosa 22s linear infinite;pointer-events:none;
+}
+@keyframes girarNebulosa{to{transform:rotate(360deg)}}
+.ia-panel>*{position:relative}
+.ia-panel h2{color:#fff}
+.ia-panel .sub-seccion{color:#B9D2E8;margin-left:auto;margin-right:auto}
+.btn-ia{
+  font-family:inherit;font-size:1.05rem;font-weight:700;color:var(--navy);
+  background:linear-gradient(135deg,#FFE38A,var(--dorado));
+  border:none;border-radius:999px;padding:1rem 2.4rem;cursor:pointer;
+  box-shadow:0 12px 34px rgba(242,194,48,.4);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.btn-ia:hover{transform:translateY(-4px) scale(1.03)}
+.btn-ia:disabled{opacity:.6;cursor:wait;transform:none}
+.ia-consola{
+  margin:1.6rem auto 0;max-width:560px;min-height:120px;
+  background:rgba(6,20,36,.7);border:1px solid rgba(117,170,219,.3);
+  border-radius:18px;padding:1.2rem 1.4rem;text-align:left;
+  font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.8;
+  color:#8FD0A8;
+}
+.ia-consola .linea{opacity:0;animation:aparecer .3s both}
+.ia-consola .dictamen{
+  color:#FFE38A;font-weight:700;font-size:.95rem;
+}
+.cursor-ia{display:inline-block;width:.55em;height:1.1em;background:#8FD0A8;vertical-align:text-bottom;animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* ---------- Botón final + sello ---------- */
+.final{text-align:center;padding-bottom:8rem}
+.btn-final{
+  font-family:inherit;font-size:clamp(1.3rem,4vw,2rem);font-weight:800;letter-spacing:.04em;
+  color:var(--navy);
+  background:linear-gradient(135deg,#FFE38A,var(--dorado) 60%,var(--dorado-oscuro));
+  border:none;border-radius:32px;
+  padding:1.5rem 3.4rem;cursor:pointer;
+  box-shadow:0 20px 60px rgba(242,194,48,.5),inset 0 2px 0 rgba(255,255,255,.6);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  animation:latido 2.4s ease-in-out infinite;
+}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.btn-final:hover{transform:scale(1.07)!important;box-shadow:0 28px 80px rgba(242,194,48,.65)}
+.btn-final.sacudir{animation:sacudir .5s}
+@keyframes sacudir{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-12px) rotate(-2deg)}
+  40%,80%{transform:translateX(12px) rotate(2deg)}
+}
+.aviso-contrato{margin-top:1rem;font-size:.9rem;color:#B03A2E;font-weight:600;opacity:0;transition:opacity .3s}
+.aviso-contrato.visible{opacity:1}
+
+/* Overlay del sello aprobado */
+.overlay-sello{
+  position:fixed;inset:0;z-index:90;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:1.4rem;
+  background:rgba(14,42,71,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:1.4rem;text-align:center;
+}
+.overlay-sello.visible{display:flex}
+.sello-aprobado{
+  border:10px solid var(--verde-ok);color:var(--verde-ok);
+  border-radius:24px;padding:1.4rem 2.6rem;
+  font-size:clamp(1.8rem,6vw,3.4rem);font-weight:900;letter-spacing:.06em;
+  background:rgba(255,255,255,.94);
+  transform:rotate(-8deg) scale(0);
+  box-shadow:0 30px 90px rgba(0,0,0,.35);
+  text-transform:uppercase;
+}
+.overlay-sello.visible .sello-aprobado{animation:estampar .6s cubic-bezier(.2,2.2,.4,1) .2s both}
+@keyframes estampar{
+  from{transform:rotate(20deg) scale(3);opacity:0}
+  to{transform:rotate(-8deg) scale(1);opacity:1}
+}
+.mensaje-gracias{
+  color:#fff;font-size:clamp(1rem,3vw,1.3rem);font-weight:600;max-width:40ch;line-height:1.6;
+  opacity:0;animation:aparecer .6s 1s both;
+}
+.overlay-sello .cerrar{
+  font-family:inherit;background:rgba(255,255,255,.92);border:none;border-radius:999px;
+  padding:.8rem 1.8rem;font-weight:700;color:var(--navy);cursor:pointer;font-size:.95rem;
+  opacity:0;animation:aparecer .6s 1.5s both;transition:transform .2s;
+}
+.overlay-sello .cerrar:hover{transform:scale(1.05)}
+
+/* ---------- Footer ---------- */
+footer{
+  text-align:center;padding:3rem 1.4rem 4rem;
+  border-top:1px solid rgba(14,42,71,.1);
+  background:rgba(255,255,255,.4);backdrop-filter:blur(10px);
+}
+footer .certificado{font-weight:700;font-size:.95rem;max-width:52ch;margin:0 auto .8rem;line-height:1.6}
+footer .parodia{font-size:.75rem;color:var(--navy-suave);max-width:60ch;margin:0 auto;line-height:1.6}
+footer .estrellas{font-size:1.4rem;margin-bottom:1rem;letter-spacing:.3em}
+
+/* ---------- Easter eggs ---------- */
+.messi-flotante{
+  position:fixed;bottom:1.4rem;right:1.4rem;z-index:55;
+  width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#FFE38A,var(--dorado));
+  font-size:2rem;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(242,194,48,.5);
+  transition:transform .2s cubic-bezier(.34,1.8,.64,1);
+}
+.messi-flotante:hover{transform:scale(1.12) rotate(-6deg)}
+.messi-flotante:active{transform:scale(.9)}
+.globo-mufa{
+  position:fixed;bottom:6.4rem;right:1.4rem;z-index:56;
+  background:var(--navy);color:var(--dorado);font-weight:800;font-size:1.1rem;
+  padding:.9rem 1.4rem;border-radius:20px 20px 4px 20px;
+  box-shadow:0 16px 40px rgba(14,42,71,.4);
+  opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.globo-mufa.visible{opacity:1;transform:translateY(0) scale(1)}
+
+.pelota-lluvia{position:fixed;top:-60px;z-index:80;font-size:2.2rem;pointer-events:none;animation:caer linear forwards}
+@keyframes caer{to{transform:translateY(115vh) rotate(720deg)}}
+
+/* Reloj suizo */
+.overlay-reloj{
+  position:fixed;inset:0;z-index:85;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:1.4rem;
+  background:rgba(180,20,40,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:1.4rem;
+}
+.overlay-reloj.visible{display:flex}
+.reloj{
+  width:min(260px,60vw);aspect-ratio:1;border-radius:50%;
+  background:#fff;border:14px solid #C8102E;position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  animation:tictac 1s steps(2) infinite;
+}
+@keyframes tictac{50%{transform:rotate(1.2deg)}}
+.reloj .cruz-v,.reloj .cruz-h{position:absolute;background:#C8102E;top:50%;left:50%}
+.reloj .cruz-v{width:12%;height:34%;transform:translate(-50%,-50%)}
+.reloj .cruz-h{width:34%;height:12%;transform:translate(-50%,-50%)}
+.aguja{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;background:#222;border-radius:4px}
+.aguja.hora{width:7px;height:24%;transform:translateX(-50%) rotate(305deg)}
+.aguja.minuto{width:5px;height:34%;transform:translateX(-50%) rotate(70deg)}
+.aguja.segundo{width:2px;height:40%;background:#C8102E;animation:girarSegundo 6s linear infinite;transform:translateX(-50%)}
+@keyframes girarSegundo{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.texto-reloj{
+  color:#fff;font-weight:800;font-size:clamp(1.2rem,4vw,1.8rem);text-align:center;
+  text-shadow:0 4px 20px rgba(0,0,0,.4);max-width:24ch;line-height:1.4;
+}
+
+/* Canvas de confeti */
+#confeti{position:fixed;inset:0;z-index:95;pointer-events:none}
+
+/* ---------- Accesibilidad y responsive ---------- */
+:focus-visible{outline:3px solid #1B72C0;outline-offset:3px;border-radius:8px}
+
+@media(max-width:900px){
+  .mastil{display:none} /* los mástiles laterales molestan en pantallas chicas */
+}
+@media(max-width:640px){
+  section{padding:4rem 0 2rem}
+  .banderines svg{height:38px;margin-top:60px}
+  .firma-zona{justify-content:center;text-align:center}
+  .messi-flotante{width:54px;height:54px;font-size:1.6rem}
+  .vs{font-size:2rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== FONDO ANIMADO: BANDERA ARGENTINA ===================== -->
+<div class="fondo" aria-hidden="true">
+  <!-- Tres franjas de la bandera, suaves para no tapar el contenido -->
+  <div class="bandera-fondo"></div>
+
+  <!-- Sol de Mayo girando lentamente en la franja blanca -->
+  <svg class="sol-de-mayo" viewBox="0 0 200 200">
+    <g class="brillo">
+      <!-- 32 rayos alternados: rectos y ondulados (simplificados como triángulos) -->
+      <g fill="#F2C230" stroke="#D9A400" stroke-width="1">
+        <g id="rayos">
+          <polygon points="100,4 104,58 96,58"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(22.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(45 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(67.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(90 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(112.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(135 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(157.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(180 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(202.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(225 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(247.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(270 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(292.5 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(315 100 100)"/>
+          <polygon points="100,4 104,58 96,58" transform="rotate(337.5 100 100)"/>
+        </g>
+        <!-- Rayos finos intermedios -->
+        <g opacity=".8">
+          <polygon points="100,12 102,58 98,58" transform="rotate(11.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(33.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(56.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(78.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(101.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(123.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(146.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(168.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(191.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(213.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(236.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(258.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(281.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(303.75 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(326.25 100 100)"/>
+          <polygon points="100,12 102,58 98,58" transform="rotate(348.75 100 100)"/>
+        </g>
+      </g>
+      <!-- Cara del sol -->
+      <circle cx="100" cy="100" r="42" fill="#F2C230" stroke="#D9A400" stroke-width="2"/>
+      <circle cx="86" cy="92" r="4" fill="#B8860B"/>
+      <circle cx="114" cy="92" r="4" fill="#B8860B"/>
+      <path d="M84 112 Q100 124 116 112" fill="none" stroke="#B8860B" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M92 78 Q100 72 108 78" fill="none" stroke="#D9A400" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div class="franja"></div><div class="franja"></div><div class="franja"></div>
+  <span class="flotante" style="top:12%;left:6%">⚽</span>
+  <span class="flotante" style="top:30%;left:85%;animation-delay:-4s">🏆</span>
+  <span class="flotante" style="top:60%;left:10%;animation-delay:-8s">🧉</span>
+  <span class="flotante" style="top:75%;left:78%;animation-delay:-2s">⭐</span>
+  <span class="flotante" style="top:45%;left:48%;animation-delay:-11s">🇦🇷</span>
+  <span class="flotante" style="top:20%;left:35%;animation-delay:-6s">🇦🇷</span>
+  <span class="flotante" style="top:68%;left:55%;animation-delay:-10s">🇦🇷</span>
+  <span class="flotante" style="top:88%;left:25%;animation-delay:-5s">🇦🇷</span>
+</div>
+
+<!-- ===================== BANDERAS ARGENTINAS FLAMEANDO ===================== -->
+<!-- Mástil izquierdo -->
+<div class="mastil izq" aria-hidden="true">
+  <div class="punta"></div>
+  <svg class="bandera-arg" viewBox="0 0 150 94">
+    <g class="tela">
+      <rect x="0" y="0"  width="150" height="31.3" fill="#75AADB"/>
+      <rect x="0" y="31.3" width="150" height="31.3" fill="#FFFFFF"/>
+      <rect x="0" y="62.6" width="150" height="31.4" fill="#75AADB"/>
+      <!-- Sol de Mayo chiquito -->
+      <circle cx="75" cy="47" r="10" fill="#F2C230" stroke="#D9A400" stroke-width="1.2"/>
+      <g stroke="#D9A400" stroke-width="1.6" stroke-linecap="round">
+        <line x1="75" y1="33" x2="75" y2="37"/><line x1="75" y1="57" x2="75" y2="61"/>
+        <line x1="61" y1="47" x2="65" y2="47"/><line x1="85" y1="47" x2="89" y2="47"/>
+        <line x1="65.5" y1="37.5" x2="68.3" y2="40.3"/><line x1="81.7" y1="53.7" x2="84.5" y2="56.5"/>
+        <line x1="84.5" y1="37.5" x2="81.7" y2="40.3"/><line x1="68.3" y1="53.7" x2="65.5" y2="56.5"/>
+      </g>
+      <!-- Sombras suaves de tela ondeando -->
+      <rect x="30" y="0" width="18" height="94" fill="rgba(14,42,71,.05)"/>
+      <rect x="90" y="0" width="22" height="94" fill="rgba(14,42,71,.06)"/>
+    </g>
+  </svg>
+  <div class="palo"></div>
+</div>
+
+<!-- Mástil derecho (espejado) -->
+<div class="mastil der" aria-hidden="true">
+  <div class="punta"></div>
+  <svg class="bandera-arg" viewBox="0 0 150 94">
+    <g class="tela">
+      <rect x="0" y="0"  width="150" height="31.3" fill="#75AADB"/>
+      <rect x="0" y="31.3" width="150" height="31.3" fill="#FFFFFF"/>
+      <rect x="0" y="62.6" width="150" height="31.4" fill="#75AADB"/>
+      <circle cx="75" cy="47" r="10" fill="#F2C230" stroke="#D9A400" stroke-width="1.2"/>
+      <g stroke="#D9A400" stroke-width="1.6" stroke-linecap="round">
+        <line x1="75" y1="33" x2="75" y2="37"/><line x1="75" y1="57" x2="75" y2="61"/>
+        <line x1="61" y1="47" x2="65" y2="47"/><line x1="85" y1="47" x2="89" y2="47"/>
+        <line x1="65.5" y1="37.5" x2="68.3" y2="40.3"/><line x1="81.7" y1="53.7" x2="84.5" y2="56.5"/>
+        <line x1="84.5" y1="37.5" x2="81.7" y2="40.3"/><line x1="68.3" y1="53.7" x2="65.5" y2="56.5"/>
+      </g>
+      <rect x="30" y="0" width="18" height="94" fill="rgba(14,42,71,.05)"/>
+      <rect x="90" y="0" width="22" height="94" fill="rgba(14,42,71,.06)"/>
+    </g>
+  </svg>
+  <div class="palo"></div>
+</div>
+
+<!-- ===================== GUIRNALDA DE BANDERINES ===================== -->
+<div class="banderines" aria-hidden="true">
+  <svg viewBox="0 0 1200 56" preserveAspectRatio="none">
+    <!-- Hilo -->
+    <path d="M0 6 Q300 22 600 6 T1200 6" fill="none" stroke="rgba(14,42,71,.3)" stroke-width="2"/>
+    <!-- Banderines triangulares alternando celeste, blanco y bandera -->
+    <g>
+      <polygon points="30,8 70,10 50,52"  fill="#75AADB"/>
+      <polygon points="110,11 150,12 130,54" fill="#FFFFFF" stroke="rgba(14,42,71,.12)"/>
+      <polygon points="190,13 230,14 210,55" fill="#75AADB"/>
+      <polygon points="270,15 310,15 290,55" fill="#F2C230"/>
+      <polygon points="350,15 390,14 370,55" fill="#75AADB"/>
+      <polygon points="430,13 470,12 450,54" fill="#FFFFFF" stroke="rgba(14,42,71,.12)"/>
+      <polygon points="510,10 550,8 530,52" fill="#75AADB"/>
+      <polygon points="650,8 690,10 670,52" fill="#75AADB"/>
+      <polygon points="730,11 770,12 750,54" fill="#FFFFFF" stroke="rgba(14,42,71,.12)"/>
+      <polygon points="810,13 850,14 830,55" fill="#75AADB"/>
+      <polygon points="890,15 930,15 910,55" fill="#F2C230"/>
+      <polygon points="970,15 1010,14 990,55" fill="#75AADB"/>
+      <polygon points="1050,13 1090,12 1070,54" fill="#FFFFFF" stroke="rgba(14,42,71,.12)"/>
+      <polygon points="1130,10 1170,8 1150,52" fill="#75AADB"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="marca">
+    <!-- Escudo estilizado (parodia, 3 estrellas). Click = rebota (easter egg) -->
+    <svg class="escudo" id="escudo" viewBox="0 0 42 46" role="img" aria-label="Escudo de la Scaloneta (parodia). Tocá para hacerlo rebotar">
+      <path d="M21 1 L40 7 V24 C40 36 31 43 21 45 C11 43 2 36 2 24 V7 Z" fill="#75AADB" stroke="#0E2A47" stroke-width="2"/>
+      <path d="M21 6 L36 10.5 V24 C36 33 29 39 21 41 C13 39 6 33 6 24 V10.5 Z" fill="#fff"/>
+      <text x="21" y="22" text-anchor="middle" font-size="9">⭐⭐⭐</text>
+      <text x="21" y="34" text-anchor="middle" font-size="7" font-weight="bold" fill="#0E2A47">SCLNT</text>
+    </svg>
+    <div>
+      Permiso Conyugal™
+      <small>División Fútbol · Est. 1986</small>
+    </div>
+  </div>
+  <button class="btn-sonido" id="btnSonido" aria-pressed="true">🔊 Sonido: ON</button>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <span class="etiqueta">📋 Expediente N.º 10-10-10 · Trámite urgente</span>
+  <h1>🏆 Solicitud Oficial de Permiso Conyugal</h1>
+  <p class="destinataria">Estimada esposa, novia, pareja, dueña del control remoto y administradora oficial del hogar:</p>
+  <p class="peticion">Hoy venimos con humildad, respeto y una pequeña petición: permitir que su amado esposo salga durante unas horas para cumplir un <b>deber patriótico</b>... ver jugar a la <b>Scaloneta</b>.</p>
+  <div class="vs" aria-label="Argentina versus Suiza">
+    <span class="banderas">🇦🇷</span><span>VS</span><span class="banderas">🇨🇭</span>
+  </div>
+  <button class="btn-hero" id="btnEvaluar">⚽ Evaluar Solicitud</button>
+  <p class="pista-scroll">Análisis técnico a continuación <span class="flecha">↓</span></p>
+</section>
+
+<!-- ===================== GARANTÍAS ===================== -->
+<section id="garantias">
+  <span class="etiqueta">🛡️ Sección 1 · Garantías blindadas</span>
+  <h2>Garantías de nivel internacional</h2>
+  <p class="sub-seccion">Cada permiso otorgado está respaldado por nuestro riguroso protocolo de calidad, auditado por tres amigos que juraron portarse bien.</p>
+  <div class="grilla">
+    <article class="tarjeta"><span class="icono">🍺</span><h3>Transparencia total</h3><p>No prometemos no gritar los goles. Mentirle a usted sería peor que errar un penal.</p></article>
+    <article class="tarjeta"><span class="icono">🍕</span><h3>Habrá comida</h3><p>Nadie volverá con hambre. El plan nutricional incluye pizza, picada y decisiones cuestionables.</p></article>
+    <article class="tarjeta"><span class="icono">🧉</span><h3>Mate disponible</h3><p>Hidratación patriótica asegurada. Ronda cebada bajo estrictos estándares rioplatenses.</p></article>
+    <article class="tarjeta"><span class="icono">📺</span><h3>Máxima calidad</h3><p>Se verá en la mejor pantalla disponible. Cero riesgo de que lo vea en el celular con 3G.</p></article>
+    <article class="tarjeta"><span class="icono">🤝</span><h3>Retorno garantizado</h3><p>Regresará sano, salvo y con la voz un poco gastada. Estado emocional: sujeto al resultado.</p></article>
+    <article class="tarjeta"><span class="icono">❤️</span><h3>Prioridades claras</h3><p>Usted sigue siendo la prioridad. (Después de Messi... pero solo durante 90 minutos, lo juramos.)</p></article>
+  </div>
+</section>
+
+<!-- ===================== CONTRATO ===================== -->
+<section id="contrato">
+  <span class="etiqueta">📜 Sección 2 · Marco legal</span>
+  <h2>Documentación oficial</h2>
+  <p class="sub-seccion">Redactado por el mejor estudio jurídico del grupo de WhatsApp. Válido en los 24 países donde se grita "¡Vamos Argentina!".</p>
+
+  <div class="contrato">
+    <div class="membrete">
+      <p class="org">⚖️ Organismo Internacional de Asuntos Futbolísticos Domésticos</p>
+      <h3>Contrato Internacional de Préstamo Temporal del Marido</h3>
+      <p class="expediente">Exp. ARG-SUI/2026 · Folio 90+5' · Firmado ante escribano hincha</p>
+    </div>
+
+    <div class="clausula"><span class="num">1°</span><p><b>Devolución same-day.</b> El marido será devuelto el mismo día del préstamo, en el mismo envase y aproximadamente en las mismas condiciones.</p></div>
+    <div class="clausula"><span class="num">2°</span><p><b>Prohibición de canje.</b> Bajo ninguna circunstancia será intercambiado por otro amigo, ni siquiera con vuelto.</p></div>
+    <div class="clausula"><span class="num">3°</span><p><b>Cláusula anti-DT.</b> No volverá convertido en director técnico. Cualquier frase tipo "yo hubiera puesto línea de 5" queda prohibida por 72 horas.</p></div>
+    <div class="clausula"><span class="num">4°</span><p><b>Paz con el arbitraje.</b> Se prohíbe discutir con el árbitro desde el sillón. El árbitro no lo escucha. Nunca lo escuchó. Nunca lo va a escuchar.</p></div>
+    <div class="clausula"><span class="num">5°</span><p><b>Regulación acústica.</b> Se autoriza gritar "¡Vamos Argentina!" hasta niveles aceptables, definidos como "que no llamen los vecinos... de la otra cuadra".</p></div>
+
+    <div class="firma-zona">
+      <label class="check-acepto">
+        <input type="checkbox" id="checkContrato">
+        Acepto prestar temporalmente a mi marido.
+      </label>
+      <div class="sello-notarial">SELLO<br>OFICIAL<br>★★★<br>MUY LEGAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULADORA DE RIESGO ===================== -->
+<section id="riesgo">
+  <span class="etiqueta">📊 Sección 3 · Análisis actuarial</span>
+  <h2>Calculadora de Riesgo</h2>
+  <p class="sub-seccion">Nuestro algoritmo procesa 47 variables, incluidas la fase lunar, el humor del grupo y si De Paul se ató bien los botines.</p>
+
+  <div class="panel">
+    <h4 style="font-size:1.2rem">¿Qué tan peligroso es dejarlo ir?</h4>
+    <div class="medidor">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="rgba(14,42,71,.12)" stroke-width="16" stroke-linecap="round"/>
+        <path id="arcoRiesgo" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="url(#gradRiesgo)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+        <defs>
+          <linearGradient id="gradRiesgo" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2FA46A"/><stop offset="55%" stop-color="#F2C230"/><stop offset="100%" stop-color="#D64545"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="valor" id="valorRiesgo">--%</div>
+      <div class="estado" id="estadoRiesgo">Esperando análisis</div>
+    </div>
+    <button class="btn-secundario" id="btnAnalizar">🔬 Analizar riesgo</button>
+    <p class="veredicto" id="veredictoRiesgo">
+      <span class="grande">RIESGO: 0%</span>
+      Las probabilidades de que vuelva feliz aumentan un <b>300%</b>.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== TEST PSICOLÓGICO ===================== -->
+<section id="test">
+  <span class="etiqueta">🧠 Sección 4 · Evaluación psicofutbolística</span>
+  <h2>Test Psicológico Certificado</h2>
+  <p class="sub-seccion">Desarrollado por especialistas en conducta masculina en épocas de eliminatorias. Margen de error: una final perdida.</p>
+
+  <div class="panel" style="text-align:left">
+    <div class="pregunta">
+      <h4>🍽️ ¿Quién lava los platos?</h4>
+      <div class="opciones" id="opcionesPlatos">
+        <label class="opcion"><input type="radio" name="platos" value="el"> Él</label>
+        <label class="opcion"><input type="radio" name="platos" value="usted"> Usted</label>
+        <label class="opcion"><input type="radio" name="platos" value="turnos"> Se turnan</label>
+        <label class="opcion"><input type="radio" name="platos" value="misterio"> Nadie sabe</label>
+      </div>
+    </div>
+
+    <div class="pregunta">
+      <h4>🐐 ¿Cuántas veces habla de Messi por semana?</h4>
+      <div class="slider-zona">
+        <input type="range" id="sliderMessi" min="1" max="100" value="50" aria-label="Menciones semanales de Messi">
+        <div class="slider-lectura">
+          <span><b id="valorMessi">50</b> menciones/semana</span>
+          <span class="diagnostico" id="diagnosticoMessi">Fanatismo dentro de parámetros normales.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resultado-test" id="resultadoTest">
+      ✅ <b>Resultado del test:</b> perfil psicológicamente APTO para ver el partido con amigos. Recomendación clínica: dejarlo ir mejora el clima hogareño y reduce en un 89% los suspiros frente al televisor.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIMULADOR IA ===================== -->
+<section id="ia">
+  <span class="etiqueta" style="background:rgba(255,255,255,.12);color:#B9D2E8;border-color:rgba(255,255,255,.2)"></span>
+  <div class="ia-panel">
+    <span class="etiqueta" style="background:rgba(255,255,255,.1);color:#B9D2E8;border-color:rgba(255,255,255,.25)">🤖 Sección 5 · Tecnología de punta</span>
+    <h2>Simulador de Inteligencia Artificial</h2>
+    <p class="sub-seccion">Entrenada con 40 años de sobremesas argentinas y 12 millones de audios de WhatsApp de 7 minutos.</p>
+    <button class="btn-ia" id="btnIA">✨ Consultar con la Inteligencia Artificial</button>
+    <div class="ia-consola" id="consolaIA" aria-live="polite">
+      <span style="color:#5E86A8">// La IA está lista. Presione el botón dorado.</span> <span class="cursor-ia"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BENEFICIOS ===================== -->
+<section id="beneficios">
+  <span class="etiqueta">💎 Sección 6 · Beneficios exclusivos</span>
+  <h2>Beneficios para la pareja</h2>
+  <p class="sub-seccion">Porque este permiso no es un gasto: es una <b>inversión emocional</b> de altísimo rendimiento.</p>
+  <div class="grilla">
+    <article class="tarjeta"><span class="icono">✨</span><h3>Marido feliz</h3><p>Científicamente comprobado: un hincha que vio el partido con amigos sonríe 4,7 veces más por hora.</p></article>
+    <article class="tarjeta"><span class="icono">🏡</span><h3>Casa tranquila</h3><p>90 minutos (más adicionales) de paz absoluta. Sin gritos en el living. Todos los gritos son tercerizados.</p></article>
+    <article class="tarjeta"><span class="icono">🍣</span><h3>Delivery sin compartir</h3><p>Pida lo que quiera. Nadie va a "probar un poquito" y comerse la mitad. Es todo suyo.</p></article>
+    <article class="tarjeta"><span class="icono">🙏</span><h3>Gratitud eterna</h3><p>Nivel de agradecimiento comparable al de un jugador que besa el escudo. Válido para futuros favores.</p></article>
+    <article class="tarjeta"><span class="icono">📖</span><h3>Historias épicas</h3><p>Regresa con relatos dignos de documental: "no sabés lo que fue ese segundo gol, te lo juro".</p></article>
+  </div>
+</section>
+
+<!-- ===================== BOTÓN FINAL ===================== -->
+<section class="final" id="final">
+  <span class="etiqueta">🏁 Decisión final · El destino de una nación (más o menos)</span>
+  <h2>El momento de la verdad</h2>
+  <p class="sub-seccion" style="margin-left:auto;margin-right:auto">Millones de personas* esperan su decisión. <br><small>*Cinco amigos y un perro.</small></p>
+  <button class="btn-final" id="btnConceder">🏆 CONCEDER PERMISO</button>
+  <p class="aviso-contrato" id="avisoContrato">⚠️ Primero debe aceptar el contrato oficial (Sección 2). La burocracia es la burocracia.</p>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="estrellas">⭐⭐⭐</div>
+  <p class="certificado">Sitio certificado por el Comité Internacional de Amigos Que Solo Quieren Ver El Partido.</p>
+  <p class="parodia">Esta página es una parodia. Cualquier parecido con negociaciones matrimoniales reales es pura coincidencia. Ningún marido fue dañado durante el desarrollo de este sitio (el resultado del partido corre por cuenta de la Scaloneta). Probá escribir "Scaloneta" o "Suiza" con el teclado 👀.</p>
+</footer>
+
+<!-- ===================== EASTER EGG: MESSI FLOTANTE ===================== -->
+<button class="messi-flotante" id="btnMessi" aria-label="Botón secreto de Messi">🐐</button>
+<div class="globo-mufa" id="globoMufa" role="status">🙌 ¡Anulo mufa!</div>
+
+<!-- ===================== OVERLAYS ===================== -->
+<div class="overlay-sello" id="overlaySello" role="dialog" aria-modal="true" aria-label="Permiso aprobado">
+  <div class="sello-aprobado">✅ Permiso Aprobado</div>
+  <p class="mensaje-gracias">Gracias por apoyar esta noble causa futbolística. La historia (y el grupo de WhatsApp) recordarán su nombre. 🇦🇷</p>
+  <button class="cerrar" id="cerrarSello">Cerrar y celebrar en silencio</button>
+</div>
+
+<div class="overlay-reloj" id="overlayReloj" role="dialog" aria-modal="true" aria-label="Alerta suiza">
+  <div class="reloj" aria-hidden="true">
+    <div class="cruz-v"></div><div class="cruz-h"></div>
+    <div class="aguja hora"></div><div class="aguja minuto"></div><div class="aguja segundo"></div>
+  </div>
+  <p class="texto-reloj">🇨🇭 El tiempo corre...<br>¡hay que decidir!</p>
+  <button class="cerrar" id="cerrarReloj" style="font-family:inherit;background:#fff;border:none;border-radius:999px;padding:.8rem 1.8rem;font-weight:700;cursor:pointer">Entendido, precisión suiza</button>
+</div>
+
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script>
+/* ==========================================================================
+   LÓGICA DE LA PÁGINA
+   1) Sonido (Web Audio, sin archivos externos)
+   2) Reveal on scroll de tarjetas
+   3) Calculadora de riesgo
+   4) Test psicológico
+   5) Simulador IA
+   6) Botón final + confeti + estadio
+   7) Easter eggs: Messi, escudo, "scaloneta", "suiza"
+   ========================================================================== */
+
+(() => {
+"use strict";
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ----------------------------------------------------------------------
+   1) SONIDO — todo sintetizado con Web Audio API (cero dependencias)
+---------------------------------------------------------------------- */
+let sonidoOn = true;
+let ctxAudio = null;
+
+function audio(){
+  if(!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+  if(ctxAudio.state === "suspended") ctxAudio.resume();
+  return ctxAudio;
+}
+
+/* "Pop" corto para clicks y micro-interacciones */
+function sonidoPop(freq = 600){
+  if(!sonidoOn) return;
+  const ctx = audio(), t = ctx.currentTime;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  osc.frequency.exponentialRampToValueAtTime(freq * 1.6, t + .08);
+  gain.gain.setValueAtTime(.14, t);
+  gain.gain.exponentialRampToValueAtTime(.001, t + .16);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t); osc.stop(t + .18);
+}
+
+/* Silbato de árbitro (para el análisis de riesgo) */
+function sonidoSilbato(){
+  if(!sonidoOn) return;
+  const ctx = audio(), t = ctx.currentTime;
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+  osc.type = "square"; osc.frequency.value = 2100;
+  lfo.frequency.value = 28; lfoGain.gain.value = 180;
+  lfo.connect(lfoGain).connect(osc.frequency);
+  gain.gain.setValueAtTime(.001, t);
+  gain.gain.linearRampToValueAtTime(.09, t + .03);
+  gain.gain.setValueAtTime(.09, t + .35);
+  gain.gain.exponentialRampToValueAtTime(.001, t + .5);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t); lfo.start(t); osc.stop(t + .55); lfo.stop(t + .55);
+}
+
+/* Rugido de estadio: ruido blanco filtrado + bocinas + capa de "ole" */
+function sonidoEstadio(){
+  if(!sonidoOn) return;
+  const ctx = audio(), t = ctx.currentTime, dur = 4.5;
+
+  // Capa 1: multitud (ruido blanco con filtro pasa-banda que "respira")
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const ruido = ctx.createBufferSource(); ruido.buffer = buffer;
+  const filtro = ctx.createBiquadFilter();
+  filtro.type = "bandpass"; filtro.frequency.value = 900; filtro.Q.value = .6;
+  const gainRuido = ctx.createGain();
+  gainRuido.gain.setValueAtTime(.001, t);
+  gainRuido.gain.linearRampToValueAtTime(.22, t + .4);
+  gainRuido.gain.setValueAtTime(.22, t + 3);
+  gainRuido.gain.exponentialRampToValueAtTime(.001, t + dur);
+  ruido.connect(filtro).connect(gainRuido).connect(ctx.destination);
+  ruido.start(t); ruido.stop(t + dur);
+
+  // Capa 2: bocinas de cancha (tres notas desafinadas a propósito)
+  [233, 311, 466].forEach((f, i) => {
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "sawtooth"; osc.frequency.value = f * (1 + (Math.random() - .5) * .02);
+    const t0 = t + .2 + i * .12;
+    g.gain.setValueAtTime(.001, t0);
+    g.gain.linearRampToValueAtTime(.05, t0 + .1);
+    g.gain.setValueAtTime(.05, t0 + 1.4);
+    g.gain.exponentialRampToValueAtTime(.001, t0 + 2);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + 2.1);
+  });
+
+  // Capa 3: "goool" grave que sube
+  const gol = ctx.createOscillator(), gGol = ctx.createGain();
+  gol.type = "triangle";
+  gol.frequency.setValueAtTime(140, t + .3);
+  gol.frequency.linearRampToValueAtTime(260, t + 2.4);
+  gGol.gain.setValueAtTime(.001, t + .3);
+  gGol.gain.linearRampToValueAtTime(.07, t + .8);
+  gGol.gain.exponentialRampToValueAtTime(.001, t + 2.8);
+  gol.connect(gGol).connect(ctx.destination);
+  gol.start(t + .3); gol.stop(t + 2.9);
+}
+
+/* Toggle de sonido en el header */
+$("#btnSonido").addEventListener("click", e => {
+  sonidoOn = !sonidoOn;
+  e.currentTarget.textContent = sonidoOn ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+  e.currentTarget.setAttribute("aria-pressed", sonidoOn);
+  if(sonidoOn) sonidoPop(700);
+});
+
+/* Pop sutil en todos los botones */
+$$("button").forEach(b => b.addEventListener("click", () => sonidoPop(520 + Math.random() * 200)));
+
+/* ----------------------------------------------------------------------
+   2) REVEAL ON SCROLL — tarjetas aparecen al entrar en viewport
+---------------------------------------------------------------------- */
+const observador = new IntersectionObserver(entradas => {
+  entradas.forEach((en, i) => {
+    if(en.isIntersecting){
+      setTimeout(() => en.target.classList.add("visible"), (i % 3) * 90);
+      observador.unobserve(en.target);
+    }
+  });
+}, {threshold:.15});
+$$(".tarjeta").forEach(t => observador.observe(t));
+
+/* Botón del hero: scroll suave a las garantías */
+$("#btnEvaluar").addEventListener("click", () => {
+  $("#garantias").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+});
+
+/* ----------------------------------------------------------------------
+   3) CALCULADORA DE RIESGO — sube dramáticamente y colapsa a 0%
+---------------------------------------------------------------------- */
+const ARCO_TOTAL = 251.2; // longitud del arco SVG
+const arco = $("#arcoRiesgo"), valorRiesgo = $("#valorRiesgo"),
+      estadoRiesgo = $("#estadoRiesgo"), veredicto = $("#veredictoRiesgo");
+
+function pintarRiesgo(pct){
+  arco.style.strokeDashoffset = ARCO_TOTAL * (1 - pct / 100);
+  valorRiesgo.textContent = Math.round(pct) + "%";
+  valorRiesgo.style.color = pct > 60 ? "#D64545" : pct > 25 ? "#D9A400" : "var(--verde-ok)";
+}
+
+$("#btnAnalizar").addEventListener("click", e => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  veredicto.classList.remove("visible");
+  sonidoSilbato();
+
+  const frases = [
+    "Consultando fase lunar...",
+    "Midiendo nivel de mufa ambiental...",
+    "Verificando stock de facturas...",
+    "Analizando historial de promesas...",
+    "Preguntándole al perro...",
+    "Recalculando..."
+  ];
+  let paso = 0, pct = 0;
+  const inicio = performance.now();
+
+  function animar(ahora){
+    const t = (ahora - inicio) / 1000;
+    if(t < 2.6){
+      // Fase dramática: el riesgo sube con nervios y temblores
+      pct = Math.min(97, t * 42 + Math.sin(t * 9) * 6);
+      pintarRiesgo(Math.max(0, pct));
+      const idx = Math.min(frases.length - 1, Math.floor(t / .45));
+      if(idx !== paso){ paso = idx; estadoRiesgo.textContent = frases[idx]; }
+      requestAnimationFrame(animar);
+    } else if(t < 3.6){
+      // Colapso glorioso hacia el 0%
+      const k = (t - 2.6) / 1;
+      pct = 97 * (1 - (1 - Math.pow(1 - k, 3))); // ease-out cúbico invertido
+      pintarRiesgo(Math.max(0, pct));
+      estadoRiesgo.textContent = "Aplicando factor Scaloneta...";
+      requestAnimationFrame(animar);
+    } else {
+      pintarRiesgo(0);
+      estadoRiesgo.textContent = "Análisis completado ✔";
+      veredicto.classList.add("visible");
+      confetiRafaga(innerWidth / 2, innerHeight * .55, 60);
+      sonidoPop(900);
+      btn.disabled = false;
+      btn.textContent = "🔁 Volver a analizar (dará 0% igual)";
+    }
+  }
+  requestAnimationFrame(animar);
+});
+
+/* ----------------------------------------------------------------------
+   4) TEST PSICOLÓGICO — radios con feedback + slider Messi
+---------------------------------------------------------------------- */
+let respondioPlatos = false, movioSlider = false;
+
+$$("#opcionesPlatos .opcion").forEach(op => {
+  op.addEventListener("click", () => {
+    $$("#opcionesPlatos .opcion").forEach(o => o.classList.remove("elegida"));
+    op.classList.add("elegida");
+    respondioPlatos = true;
+    sonidoPop(760);
+    chequearTest();
+  });
+});
+
+const diagnosticos = [
+  [10,  "Sospechoso. ¿Seguro que es argentino?"],
+  [30,  "Fanatismo dentro de parámetros normales."],
+  [55,  "Nivel: cuñado en un asado."],
+  [75,  "Alerta: menciona a Messi más que a sus propios hijos."],
+  [95,  "Diagnóstico: ya le puso 'Lionel' al gato."],
+  [101, "Caso de estudio. La ciencia quiere conocerlo."]
+];
+
+const slider = $("#sliderMessi");
+slider.addEventListener("input", () => {
+  const v = +slider.value;
+  $("#valorMessi").textContent = v;
+  $("#diagnosticoMessi").textContent = diagnosticos.find(([max]) => v < max)[1];
+  movioSlider = true;
+  chequearTest();
+});
+
+function chequearTest(){
+  if(respondioPlatos && movioSlider){
+    const r = $("#resultadoTest");
+    if(!r.classList.contains("visible")){
+      r.classList.add("visible");
+      sonidoPop(880);
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------
+   5) SIMULADOR IA — consola con dictamen dramático
+---------------------------------------------------------------------- */
+$("#btnIA").addEventListener("click", async e => {
+  const btn = e.currentTarget, consola = $("#consolaIA");
+  btn.disabled = true;
+  consola.innerHTML = "";
+
+  const lineas = [
+    "> Inicializando red neuronal futbolera v10.30.86...",
+    "> Cargando dataset: 40 años de sobremesas argentinas ✔",
+    "> Procesando 12.402.117 audios de WhatsApp (7 min c/u)...",
+    "> Analizando variable crítica: ¿lavó los platos esta semana?",
+    "> Cruzando datos con el horóscopo de la suegra...",
+    "> Ejecutando modelo predictivo de armonía doméstica..."
+  ];
+
+  for(const linea of lineas){
+    const el = document.createElement("div");
+    el.className = "linea";
+    el.textContent = linea;
+    consola.appendChild(el);
+    sonidoPop(400 + Math.random() * 300);
+    await esperar(reduceMotion ? 60 : 520);
+  }
+
+  await esperar(reduceMotion ? 60 : 700);
+  const dictamen = document.createElement("div");
+  dictamen.className = "linea dictamen";
+  dictamen.innerHTML = "🤖 DICTAMEN: La IA ha determinado que autorizar esta salida mejorará la armonía del hogar en un <u>97%</u>. (El 3% restante depende del resultado del partido.)";
+  consola.appendChild(dictamen);
+  confetiRafaga(innerWidth / 2, innerHeight * .5, 40);
+  sonidoPop(1000);
+  btn.disabled = false;
+  btn.textContent = "🔄 Consultar de nuevo (dirá lo mismo)";
+});
+
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+/* ----------------------------------------------------------------------
+   6) BOTÓN FINAL — validación de contrato, confeti masivo y sello
+---------------------------------------------------------------------- */
+$("#btnConceder").addEventListener("click", e => {
+  const btn = e.currentTarget;
+  if(!$("#checkContrato").checked){
+    // Burocracia: sin contrato no hay permiso
+    btn.classList.remove("sacudir"); void btn.offsetWidth; // reinicia animación
+    btn.classList.add("sacudir");
+    $("#avisoContrato").classList.add("visible");
+    sonidoPop(180);
+    $("#contrato").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"center"});
+    return;
+  }
+  $("#avisoContrato").classList.remove("visible");
+  $("#overlaySello").classList.add("visible");
+  sonidoEstadio();
+  lluviaDeConfeti(3800);
+});
+
+$("#cerrarSello").addEventListener("click", () => $("#overlaySello").classList.remove("visible"));
+$("#checkContrato").addEventListener("change", e => {
+  if(e.target.checked){ sonidoPop(820); $("#avisoContrato").classList.remove("visible"); }
+});
+
+/* ----------------------------------------------------------------------
+   CONFETI — motor propio en canvas (celeste, blanco y dorado)
+---------------------------------------------------------------------- */
+const canvas = $("#confeti"), cx = canvas.getContext("2d");
+let particulas = [], animandoConfeti = false;
+
+function ajustarCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+ajustarCanvas();
+addEventListener("resize", ajustarCanvas);
+
+const COLORES = ["#75AADB","#FFFFFF","#F2C230","#A8CBEA","#1B72C0"];
+
+function crearParticula(x, y, potencia = 1){
+  const ang = Math.random() * Math.PI * 2;
+  const vel = (Math.random() * 8 + 4) * potencia;
+  return {
+    x, y,
+    vx: Math.cos(ang) * vel,
+    vy: Math.sin(ang) * vel - 6,
+    w: Math.random() * 10 + 5,
+    h: Math.random() * 6 + 4,
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - .5) * .3,
+    color: COLORES[Math.random() * COLORES.length | 0],
+    vida: 1
+  };
+}
+
+function confetiRafaga(x, y, cantidad = 80){
+  if(reduceMotion) return;
+  for(let i = 0; i < cantidad; i++) particulas.push(crearParticula(x, y));
+  iniciarConfeti();
+}
+
+function lluviaDeConfeti(duracionMs){
+  if(reduceMotion) return;
+  const fin = performance.now() + duracionMs;
+  (function tanda(){
+    for(let i = 0; i < 14; i++)
+      particulas.push(crearParticula(Math.random() * innerWidth, -20, .7));
+    confetiRafaga(innerWidth * .2, innerHeight * .8, 6);
+    confetiRafaga(innerWidth * .8, innerHeight * .8, 6);
+    if(performance.now() < fin) setTimeout(tanda, 120);
+  })();
+  iniciarConfeti();
+}
+
+function iniciarConfeti(){
+  if(animandoConfeti) return;
+  animandoConfeti = true;
+  (function cuadro(){
+    cx.clearRect(0, 0, canvas.width, canvas.height);
+    particulas = particulas.filter(p => p.vida > 0 && p.y < canvas.height + 40);
+    for(const p of particulas){
+      p.vy += .22;          // gravedad
+      p.vx *= .992;         // fricción
+      p.x += p.vx; p.y += p.vy;
+      p.rot += p.vr;
+      p.vida -= .004;
+      cx.save();
+      cx.translate(p.x, p.y);
+      cx.rotate(p.rot);
+      cx.globalAlpha = Math.max(0, p.vida);
+      cx.fillStyle = p.color;
+      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cx.restore();
+    }
+    if(particulas.length) requestAnimationFrame(cuadro);
+    else { animandoConfeti = false; cx.clearRect(0, 0, canvas.width, canvas.height); }
+  })();
+}
+
+/* ----------------------------------------------------------------------
+   7) EASTER EGGS
+---------------------------------------------------------------------- */
+
+/* 7a. Messi: 10 clicks => "Anulo mufa" */
+let clicksMessi = 0;
+$("#btnMessi").addEventListener("click", () => {
+  clicksMessi++;
+  sonidoPop(500 + clicksMessi * 40);
+  if(clicksMessi >= 10){
+    clicksMessi = 0;
+    const globo = $("#globoMufa");
+    globo.classList.add("visible");
+    confetiRafaga(innerWidth - 80, innerHeight - 120, 50);
+    setTimeout(() => globo.classList.remove("visible"), 3000);
+  }
+});
+
+/* 7b. El escudo rebota al hacer click */
+$("#escudo").addEventListener("click", () => {
+  const escudo = $("#escudo");
+  escudo.classList.toggle("rebotando");
+  sonidoPop(escudo.classList.contains("rebotando") ? 900 : 300);
+});
+
+/* 7c y 7d. Palabras secretas escritas con el teclado */
+let bufferTeclas = "";
+addEventListener("keydown", e => {
+  if(e.key.length !== 1) return;             // ignora Shift, flechas, etc.
+  if(/input|textarea/i.test(e.target.tagName)) return;
+  bufferTeclas = (bufferTeclas + e.key.toLowerCase()).slice(-12);
+
+  if(bufferTeclas.includes("scaloneta")){
+    bufferTeclas = "";
+    lluviaDePelotas();
+  }
+  if(bufferTeclas.includes("suiza")){
+    bufferTeclas = "";
+    $("#overlayReloj").classList.add("visible");
+    sonidoSilbato();
+  }
+});
+
+$("#cerrarReloj").addEventListener("click", () => $("#overlayReloj").classList.remove("visible"));
+
+/* Lluvia de pelotas (easter egg "scaloneta") */
+function lluviaDePelotas(){
+  sonidoEstadio();
+  const cantidad = reduceMotion ? 6 : 34;
+  for(let i = 0; i < cantidad; i++){
+    setTimeout(() => {
+      const p = document.createElement("span");
+      p.className = "pelota-lluvia";
+      p.textContent = Math.random() < .85 ? "⚽" : "🏆";
+      p.style.left = Math.random() * 96 + "vw";
+      p.style.animationDuration = (Math.random() * 1.6 + 1.6) + "s";
+      p.style.fontSize = (Math.random() * 1.4 + 1.4) + "rem";
+      document.body.appendChild(p);
+      p.addEventListener("animationend", () => p.remove());
+    }, i * 90);
+  }
+}
+
+})();
+</script>
+</body>
+</html>
